@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules Management - NIDS Snort Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&#128737;</span> NIDS <span class="highlight">Snort</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/alerts">Alerts</a></li>
+                <li><a href="/packet-capture">Packet Capture</a></li>
+                <li class="active"><a href="/rules-mgt">Rules Mgt</a></li>
+                <li><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <div class="pulse-dot"></div> System Active
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <h1>Rules Management</h1>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=1f2937&color=10b981" alt="Admin">
+            </div>
+        </header>
+
+        <div class="dashboard-grids" style="height: calc(100vh - 150px);">
+            <!-- Rule Builder Form -->
+            <div class="card" style="display: flex; flex-direction: column;">
+                <h2 style="margin-bottom: 24px; color: var(--text-primary); font-size: 20px;">Custom Rule Builder</h2>
+                
+                <div style="flex-grow: 1; overflow-y: auto; padding-right: 8px;">
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Action</label>
+                        <select style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                            <option value="alert">alert - Generate an alert</option>
+                            <option value="log">log - Log the packet</option>
+                            <option value="pass">pass - Ignore the packet</option>
+                            <option value="drop">drop - Block and log the packet</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Protocol</label>
+                            <select style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                                <option value="tcp">TCP</option>
+                                <option value="udp">UDP</option>
+                                <option value="icmp">ICMP</option>
+                                <option value="ip">IP</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Direction</label>
+                            <select style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                                <option value="->">-> (Unidirectional)</option>
+                                <option value="<>"><> (Bidirectional)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Source IP / Network</label>
+                            <input type="text" placeholder="any or 192.168.1.0/24" style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Source Port</label>
+                            <input type="text" placeholder="any or 80" style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Dest IP / Network</label>
+                            <input type="text" placeholder="any or $HOME_NET" style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Dest Port</label>
+                            <input type="text" placeholder="any or 443" style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Alert Message (msg)</label>
+                        <input type="text" placeholder="e.g. 'Possible SSH Brute Force'" style="width: 100%; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-family: monospace; font-size: 12px; color: var(--accent-green);">Syntax Validated &#10003;</div>
+                    <button style="background: var(--accent-blue); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;">Add Rule</button>
+                </div>
+            </div>
+
+            <!-- Active Rules List -->
+            <div class="card" style="display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 style="color: var(--text-primary); font-size: 20px;">Active Rule Sets</h2>
+                    <input type="text" placeholder="Search rules..." style="background: var(--bg-base); color: var(--text-primary); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; outline: none; font-size: 13px;">
+                </div>
+
+                <div class="table-container" style="flex: 1;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Rule Name / Pattern</th>
+                                <th>SID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <label class="switch" style="transform: scale(0.8); margin: 0;">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600; margin-bottom: 4px;">SQL Injection Attempt</div>
+                                    <div style="font-family: monospace; font-size: 12px; color: var(--text-secondary); word-break: break-all;">alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"SQLi"; content:"UNION SELECT";)</div>
+                                </td>
+                                <td>1000001</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label class="switch" style="transform: scale(0.8); margin: 0;">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600; margin-bottom: 4px;">SSH Brute Force</div>
+                                    <div style="font-family: monospace; font-size: 12px; color: var(--text-secondary); word-break: break-all;">alert tcp any any -> $HOME_NET 22 (msg:"SSH Brute Force Attempt"; content:"SSH-";)</div>
+                                </td>
+                                <td>1000002</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label class="switch" style="transform: scale(0.8); margin: 0;">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600; margin-bottom: 4px;">ICMP Ping Flood</div>
+                                    <div style="font-family: monospace; font-size: 12px; color: var(--text-secondary); word-break: break-all;">alert icmp any any -> $HOME_NET any (msg:"ICMP Flood"; itype:8;)</div>
+                                </td>
+                                <td>1000003</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

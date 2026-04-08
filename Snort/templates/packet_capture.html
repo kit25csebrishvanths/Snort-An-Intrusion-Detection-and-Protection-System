@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packet Capture - NIDS Snort Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&#128737;</span> NIDS <span class="highlight">Snort</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/alerts">Alerts</a></li>
+                <li class="active"><a href="/packet-capture">Packet Capture</a></li>
+                <li><a href="/rules-mgt">Rules Mgt</a></li>
+                <li><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <div class="pulse-dot"></div> System Active
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <h1>Packet Capture</h1>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=1f2937&color=10b981" alt="Admin">
+            </div>
+        </header>
+
+        <div class="card" style="height: calc(100vh - 150px); display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: var(--text-secondary);">
+                <span style="font-size: 48px; display: block; margin-bottom: 16px; text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);">&#128225;</span>
+                <h2 style="color: var(--text-primary); margin-bottom: 8px;">Packet Capture Interface</h2>
+                <p>Live packet stream viewing functionality will go here.</p>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

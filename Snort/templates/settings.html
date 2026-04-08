@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - NIDS Snort Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&#128737;</span> NIDS <span class="highlight">Snort</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/alerts">Alerts</a></li>
+                <li><a href="/packet-capture">Packet Capture</a></li>
+                <li><a href="/rules-mgt">Rules Mgt</a></li>
+                <li class="active"><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <div class="pulse-dot"></div> System Active
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <h1>System Settings</h1>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=1f2937&color=10b981" alt="Admin">
+            </div>
+        </header>
+
+        <div class="card" style="min-height: calc(100vh - 150px);">
+            <h2 style="margin-bottom: 24px; color: var(--text-primary); font-size: 20px;">Preferences</h2>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Light Mode</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Switch between dark and light themes.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Email Notifications</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Receive alerts for critical vulnerabilities.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Auto-Refresh Interval</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Set the interval for live alert updates (seconds).</p>
+                </div>
+                <select style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; outline: none; font-size: 14px;">
+                    <option value="1">1 second</option>
+                    <option value="2" selected>2 seconds (Default)</option>
+                    <option value="5">5 seconds</option>
+                    <option value="10">10 seconds</option>
+                    <option value="0">Off</option>
+                </select>
+            </div>
+
+            <h2 style="margin-top: 40px; margin-bottom: 24px; color: var(--text-primary); font-size: 20px;">System Configuration</h2>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Network Interface</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Select the interface for Snort to listen on.</p>
+                </div>
+                <select style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; outline: none; font-size: 14px;">
+                    <option value="eth0" selected>eth0</option>
+                    <option value="wlan0">wlan0</option>
+                    <option value="lo">lo</option>
+                    <option value="enp3s0">enp3s0</option>
+                </select>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Promiscuous Mode</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Sniff all traffic on the network segment.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Log Rotation Size</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Archive logs when they reach this size (MB).</p>
+                </div>
+                <input type="number" value="500" style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; outline: none; font-size: 14px; width: 100px; text-align: right;">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0;">
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-primary);">Database Cleanup</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Clear historical alert data to free up space.</p>
+                </div>
+                <button type="button" id="clear-data-btn" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all 0.3s ease;">Clear Data</button>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <button style="background: var(--accent-blue); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;">Save Settings</button>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

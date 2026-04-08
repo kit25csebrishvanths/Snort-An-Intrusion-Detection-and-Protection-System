@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIDS Dashboard - Snort Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&#128737;</span> NIDS <span class="highlight">Snort</span>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="/">Dashboard</a></li>
+                <li><a href="/alerts">Alerts</a></li>
+                <li><a href="/packet-capture">Packet Capture</a></li>
+                <li><a href="/rules-mgt">Rules Mgt</a></li>
+                <li><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <div class="pulse-dot"></div> System Active
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <h1>Network Intrusion Detection System</h1>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=1f2937&color=10b981" alt="Admin">
+            </div>
+        </header>
+
+        <div class="dashboard-cards">
+            <div class="card stat-card glow-blue">
+                <h3>Total Alerts</h3>
+                <h2 id="total-alerts">0</h2>
+                <span class="trend up">&#8593; Packets Monitored</span>
+            </div>
+            <div class="card stat-card glow-red">
+                <h3>High Severity</h3>
+                <h2 id="high-severity">0</h2>
+                <span class="trend down">Critical Vulnerabilities</span>
+            </div>
+            <div class="card stat-card glow-orange">
+                <h3>Medium Severity</h3>
+                <h2 id="medium-severity">0</h2>
+                <span class="trend">Suspicious Activity</span>
+            </div>
+            <div class="card stat-card glow-green">
+                <h3>Low Severity</h3>
+                <h2 id="low-severity">0</h2>
+                <span class="trend">Info / Scan</span>
+            </div>
+        </div>
+
+        <div class="dashboard-grids">
+            <div class="card chart-container">
+                <h2>Attack Types Distribution</h2>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="attackChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card recent-alerts">
+                <h2>Live Network Alerts</h2>
+                <div class="table-container">
+                    <table id="alertsTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Source IP</th>
+                                <th>Dest IP</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Protocol</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alerts-body">
+                            <!-- Rows inserted dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

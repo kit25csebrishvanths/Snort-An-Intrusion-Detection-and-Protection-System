@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - NIDS Snort Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js (included to avoid js errors) -->
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&#128737;</span> NIDS <span class="highlight">Snort</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li class="active"><a href="/alerts">Alerts</a></li>
+                <li><a href="/packet-capture">Packet Capture</a></li>
+                <li><a href="/rules-mgt">Rules Mgt</a></li>
+                <li><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <div class="pulse-dot"></div> System Active
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <h1>Security Alerts</h1>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=1f2937&color=10b981" alt="Admin">
+            </div>
+        </header>
+
+        <div class="card recent-alerts" style="height: calc(100vh - 150px); display: flex; flex-direction: column;">
+            <h2>All Network Alerts</h2>
+            <div class="table-container" style="max-height: 100%; flex: 1;">
+                <table id="alertsTable">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Source IP</th>
+                            <th>Dest IP</th>
+                            <th>Type</th>
+                            <th>Severity</th>
+                            <th>Protocol</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-body">
+                        <!-- Rows inserted dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
